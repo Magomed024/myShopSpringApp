@@ -3,7 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.Jwt.MyUserDetails;
 import com.example.demo.dto.OrderItemsDto;
 import com.example.demo.dto.OrderItemsResponseDto;
-import com.example.demo.entity.Products;
+import com.example.demo.entity.products.Products;
 import com.example.demo.entity.user.User;
 import com.example.demo.order.Order;
 import com.example.demo.order.OrderItems;

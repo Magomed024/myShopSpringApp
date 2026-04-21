@@ -2,9 +2,11 @@ package com.example.demo.controller;
 
 
 import com.example.demo.Jwt.JwtUtil;
+import com.example.demo.entity.products.Products;
 import com.example.demo.entity.shoes.Shoes;
 import com.example.demo.entity.sweater.Sweater;
 import com.example.demo.entity.user.User;
+import com.example.demo.service.ProductService;
 import com.example.demo.service.ShoesService;
 import com.example.demo.service.SweaterService;
 import com.example.demo.service.UserService;
@@ -24,15 +26,17 @@ public class AdminController {
     private final JwtUtil jwtUtil;
     private final SweaterService service;
     private final ShoesService shoesService;
+    private final ProductService productService;
 
     public AdminController(UserService userService,
                            JwtUtil jwtUtil,
                            SweaterService service,
-                           ShoesService shoesService, ShoesService shoesService1) {
+                           ShoesService shoesService, ShoesService shoesService1, ProductService productService) {
         this.userService = userService;
         this.jwtUtil = jwtUtil;
         this.service = service;
         this.shoesService = shoesService1;
+        this.productService = productService;
     }
 
 
@@ -43,8 +47,9 @@ public class AdminController {
         shoes1.setModel(shoes.getModel());
         shoes1.setSeason(shoes.getSeason());
         shoes1.setSize(shoes.getSize());
+        shoes1.setProductType(shoes.getProductType());
         shoes1.setPrice(shoes.getPrice());
-        shoes1.setAvailability(shoes.getAvailability());
+        shoes1.setQuantity(shoes.getQuantity());
         shoes1.setProductColor(shoes.getProductColor());
         return shoesService.getCreateAtShoes(shoes1);
 
@@ -55,8 +60,9 @@ public class AdminController {
 
         Sweater sweater1 = new Sweater();
         sweater1.setSize(sweater.getSize());
-        sweater1.setAvailability(sweater.getAvailability());
+        sweater1.setQuantity(sweater.getQuantity());
         sweater1.setPrice(sweater.getPrice());
+        sweater1.setProductType(sweater.getProductType());
         sweater1.setProductColor(sweater.getProductColor());
 
         return service.addSweater(sweater1);
@@ -101,17 +107,18 @@ public class AdminController {
         return ResponseEntity.ok(service.sweaterById(id));
     }
 
-    @DeleteMapping("/sweaters/delete/{id}")
-    public String removeSweaterById(@PathVariable Long id) {
+
+    @DeleteMapping("/product/delete/{id}")
+    public String removeProductById(@PathVariable Long id) {
 
         try {
-            service.sweaterById(id).orElseThrow();
-            service.removeSweaterById(id);
-        } catch (Exception e) {
-            throw new RuntimeException("Свитера с таким id не существует");
+        Products products =  productService.getProductById(id).orElseThrow();
+         productService.removeProductById(id);
+        } catch (Exception ex) {
+            throw new RuntimeException("Продукта с таким id: " + id + " не существует");
         }
 
-        return "Свитер с Id: " + id + " удален";
+        return "Продукт с id: " + id + " успешно удален";
     }
 
 

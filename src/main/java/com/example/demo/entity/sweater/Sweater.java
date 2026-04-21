@@ -1,6 +1,6 @@
 package com.example.demo.entity.sweater;
 
-import com.example.demo.entity.Products;
+import com.example.demo.entity.products.Products;
 import jakarta.persistence.*;
 
 @Entity

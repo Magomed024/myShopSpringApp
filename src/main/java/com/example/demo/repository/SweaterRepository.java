@@ -14,5 +14,5 @@ public interface SweaterRepository extends JpaRepository<Sweater,Long> {
 
     List<Sweater> findBySize(SweaterSize size);
 
-    List<Sweater> findByAvailability(Boolean availability);
+
 }

@@ -1,6 +1,6 @@
 package com.example.demo.order;
 
-import com.example.demo.entity.Products;
+import com.example.demo.entity.products.Products;
 import jakarta.persistence.*;
 
 @Entity

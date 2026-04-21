@@ -32,10 +32,5 @@ public class SweaterController {
         return service.getSweatersBySize(size);
     }
 
-    @GetMapping("/byAvailability/{availability}")
-    public List<Sweater> getSweaterAvailability(@PathVariable Boolean availability) {
-        return service.getSweaterByAvailability(availability);
-    }
-
 
 }

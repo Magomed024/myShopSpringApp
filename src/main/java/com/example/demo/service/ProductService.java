@@ -1,6 +1,6 @@
 package com.example.demo.service;
 
-import com.example.demo.entity.Products;
+import com.example.demo.entity.products.Products;
 import com.example.demo.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +20,10 @@ public class ProductService {
 
     public Optional<Products> getProductById(Long id) {
       return   productRepository.findById(id);
+    }
+
+    public void removeProductById(Long id) {
+        productRepository.deleteById(id);
     }
 
 }

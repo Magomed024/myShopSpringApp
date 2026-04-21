@@ -42,8 +42,6 @@ public class SweaterService {
         return repository.findBySize(size);
     }
 
-    public List<Sweater> getSweaterByAvailability(Boolean availability) {
-        return repository.findByAvailability(availability);
-    }
+
 
 }

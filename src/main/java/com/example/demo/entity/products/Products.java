@@ -1,4 +1,4 @@
-package com.example.demo.entity;
+package com.example.demo.entity.products;
 
 import jakarta.persistence.*;
 
@@ -11,12 +11,17 @@ public abstract  class Products {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private Double price;
 
     @Enumerated(EnumType.STRING)
     private ProductColor productColor;
 
-    private Boolean availability;
+    @Column(nullable = false)
+    private int quantity;
+
+    @Enumerated(EnumType.STRING)
+    private ProductType productType;
 
 
     public Double getPrice() {
@@ -35,12 +40,20 @@ public abstract  class Products {
         this.productColor = productColor;
     }
 
-    public Boolean getAvailability() {
-        return availability;
+    public ProductType getProductType() {
+        return productType;
     }
 
-    public void setAvailability(Boolean availability) {
-        this.availability = availability;
+    public void setProductType(ProductType productType) {
+        this.productType = productType;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public Long getId() {

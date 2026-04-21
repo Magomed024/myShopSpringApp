@@ -18,6 +18,16 @@ public class ShoesService {
     }
 
 
+    public void removeShoesById(Long id) {
+        shoesRepository.deleteById(id);
+    }
+
+
+    public Shoes getShoesById(Long id) {
+        return shoesRepository.findById(id).orElseThrow();
+    }
+
+
     public Shoes getCreateAtShoes(Shoes shoes) {
 
         return shoesRepository.save(shoes);
@@ -36,7 +46,6 @@ public class ShoesService {
     public List<Shoes> getAllShoesBySize(Double size) {
         return shoesRepository.findBySize(size);
     }
-
 
 
 }
