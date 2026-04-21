@@ -11,6 +11,7 @@ import com.example.demo.service.ShoesService;
 import com.example.demo.service.SweaterService;
 import com.example.demo.service.UserService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -112,13 +113,18 @@ public class AdminController {
     public String removeProductById(@PathVariable Long id) {
 
         try {
-        Products products =  productService.getProductById(id).orElseThrow();
-         productService.removeProductById(id);
+            Products products = productService.getProductById(id).orElseThrow();
+            productService.removeProductById(id);
         } catch (Exception ex) {
             throw new RuntimeException("Продукта с таким id: " + id + " не существует");
         }
 
         return "Продукт с id: " + id + " успешно удален";
+    }
+
+    @Scheduled(fixedRate = 60000)
+    public void cleanup() {
+        productService.deleteOutOfStock();
     }
 
 

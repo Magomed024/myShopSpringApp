@@ -5,6 +5,7 @@ import com.example.demo.Jwt.MyUserDetails;
 import com.example.demo.dto.LoginDto;
 import com.example.demo.dto.UserDto;
 import com.example.demo.entity.user.User;
+import com.example.demo.entity.user.UserAuth;
 import com.example.demo.service.UserService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -27,12 +28,7 @@ public class UserController {
     @GetMapping("/Me")
     public User MyInfo() {
 
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        MyUserDetails user = (MyUserDetails) authentication.getPrincipal();
-
-        Long id = user.getId();
-        return userService.getUserById(id).orElseThrow();
-
+        return userService.getUserById(UserAuth.getUserAuthenticated()).orElseThrow();
     }
 
     @PostMapping("/register")
