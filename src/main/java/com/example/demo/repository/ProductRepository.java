@@ -17,10 +17,6 @@ public interface ProductRepository extends JpaRepository<Products, Long> {
 
     void deleteById(Long id);
 
-    @Modifying
-    @Query("DELETE FROM Products p WHERE p.quantity < 1")
-    void deleteOutOfStock();
-
 
     @Modifying
     @Query("UPDATE Products p SET p.quantity = p.quantity - :amount WHERE p.id = :id")

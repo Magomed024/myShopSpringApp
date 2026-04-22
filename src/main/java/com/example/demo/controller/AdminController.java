@@ -122,10 +122,6 @@ public class AdminController {
         return "Продукт с id: " + id + " успешно удален";
     }
 
-    @Scheduled(fixedRate = 60000)
-    public void cleanup() {
-        productService.deleteOutOfStock();
-    }
 
 
 }

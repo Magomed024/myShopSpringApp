@@ -1,14 +1,11 @@
 package com.example.demo.controller;
 
 import com.example.demo.Jwt.JwtUtil;
-import com.example.demo.Jwt.MyUserDetails;
 import com.example.demo.dto.LoginDto;
 import com.example.demo.dto.UserDto;
 import com.example.demo.entity.user.User;
 import com.example.demo.entity.user.UserAuth;
 import com.example.demo.service.UserService;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

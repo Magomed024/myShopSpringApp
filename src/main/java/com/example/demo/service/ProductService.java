@@ -27,10 +27,6 @@ public class ProductService {
         productRepository.deleteById(id);
     }
 
-    @Transactional
-    public void deleteOutOfStock() {
-        productRepository.deleteOutOfStock();
-    }
 
     @Transactional
     public void ServiceDecreaseQuantity(Long id, int amount) {

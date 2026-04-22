@@ -46,6 +46,10 @@ public class OrderController {
         orderItems.setProductsId(products);
         orderItems.setQuantity(orderItemsDto.getQuantity());
 
+        if (products.getQuantity() < orderItems.getQuantity()) {
+            throw new RuntimeException("Количество тавара меньше: " + orderItems.getQuantity());
+        }
+
         OrderItems orderItems1 = orderItemsService.getAddOrderItems(orderItems);
         productService.ServiceDecreaseQuantity(orderItems1.getProductsId().getId(), orderItems1.getQuantity());
 
