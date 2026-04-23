@@ -30,12 +30,12 @@ public class AdminController {
 
     public AdminController(UserService userService,
                            JwtUtil jwtUtil,
-                           SweaterService service,
-                           ShoesService shoesService, ShoesService shoesService1, ProductService productService) {
+                           SweaterService service, ShoesService shoesService,
+                           ProductService productService) {
         this.userService = userService;
         this.jwtUtil = jwtUtil;
         this.service = service;
-        this.shoesService = shoesService1;
+        this.shoesService = shoesService;
         this.productService = productService;
     }
 

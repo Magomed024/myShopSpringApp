@@ -38,7 +38,9 @@ public class UserController {
     @PostMapping("/login")
     public String login(@RequestBody LoginDto loginDto) {
 
-        userService.loginServiceUser(loginDto).orElseThrow();
+        userService.loginServiceUser(loginDto)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
 
         return jwtUtil.generateToken(loginDto.getName());
 

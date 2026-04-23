@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.serviceTest;
 
 import com.example.demo.entity.sweater.Sweater;
 import com.example.demo.entity.sweater.SweaterSize;
