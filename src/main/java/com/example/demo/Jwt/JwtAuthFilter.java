@@ -26,17 +26,24 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+
+        return path.startsWith("/success")
+                || path.startsWith("/cancel")
+                || path.startsWith("/api/users/register")
+                || path.startsWith("/api/users/login");
+    }
+
+
+    @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
 
-        String path = request.getRequestURI();
 
-        if (path.startsWith("/api/users/register") || path.startsWith("/api/users/login")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
+        System.out.println("FILTER HIT: " + request.getServletPath());
 
         String header = request.getHeader("Authorization");
 

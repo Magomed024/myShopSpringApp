@@ -9,6 +9,8 @@ import com.example.demo.repository.OrdersRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+
 @Service
 public class OrderService {
 
@@ -47,9 +49,12 @@ public class OrderService {
 
         productService.ServiceDecreaseQuantity(productId, quantity);
 
+        BigDecimal amount = BigDecimal.valueOf(product.getPrice() * product.getQuantity());
+
         Order order = new Order();
         order.setOrderItemsId(saved);
         order.setUserId(user);
+        order.setAmount(amount);
         ordersRepository.save(order);
 
         return saved;
